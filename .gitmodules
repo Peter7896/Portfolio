@@ -1,3 +1,0 @@
-[submodule "backend/src/modules/tachi-lastfm"]
-	path = backend/src/modules/tachi-lastfm
-	url = https://github.com/ItzFireable/tachi-lastfm

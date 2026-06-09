@@ -1,3 +1,11 @@
 */.env
 */.vscode
 */package-lock.json
+build/
+build*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+.env
+.DS_Store

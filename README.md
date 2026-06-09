@@ -1,19 +1,54 @@
 # Portfolio
-This is the source code for the portfolio shown on the fireable.me website. It has been rewritten using Vite + Vue for frontend and ElysiaJS for the backend, both using TypeScript.
-To use the project, you need to clone the repository with submodules and initialize them.
 
-### Backend
-You need an environment file to run the backend, as it depends on Spotify, Discord, Kamaitachi and Last.fm integration.
+This is the source code for the portfolio shown on the fireable.me website. The site is implemented as a small C++ web server with static HTML, CSS, JavaScript, and image assets.
 
-Run the commands to launch the backend
-```
-cd backend
-bun run ./src/index.ts
+## Build
+
+```sh
+cmake -S . -B build
+cmake --build build
 ```
 
-### Frontend
-Run the commands to launch the frontend
+## Run
+
+```sh
+./build/fireable_portfolio
 ```
-cd frontend
-bun run dev
+
+On Windows with the default generator, the executable may be under a configuration directory:
+
+```powershell
+.\build\fireable_portfolio.exe
 ```
+
+Set `PORT` to choose a different port. The default is `3000`.
+
+## Optional live cards
+
+The server keeps the same public routes used by the previous implementation:
+
+- `/discord`
+- `/spotify`
+- `/tachi/game/<game>`
+- `/scrobbler/connect/tachi`
+- `/scrobbler/disconnect`
+
+Without external credentials these endpoints return a clear unavailable response, which keeps the page usable locally. For a deployment, the live cards can be fed through environment variables:
+
+- `DISCORD_GLOBAL_NAME`
+- `DISCORD_USERNAME`
+- `DISCORD_USER_ID`
+- `DISCORD_AVATAR`
+- `DISCORD_STATUS`
+- `SPOTIFY_TRACK_NAME`
+- `SPOTIFY_ARTISTS`
+- `SPOTIFY_ALBUM_IMAGE_URL`
+- `SPOTIFY_DURATION_MS`
+- `SPOTIFY_PROGRESS_MS`
+- `SPOTIFY_IS_PLAYING`
+- `TACHI_<GAME>_NAME`
+- `TACHI_<GAME>_PLAYCOUNT`
+- `TACHI_<GAME>_PLAYTIME_MS`
+- `TACHI_<GAME>_RATING`
+- `TACHI_CONNECT_URL`
+- `TACHI_DISCONNECT_URL`
