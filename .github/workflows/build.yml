@@ -24,3 +24,9 @@ jobs:
 
       - name: Build
         run: cmake --build build --config Release
+
+      - name: Check browser script
+        run: node --check public/site.js
+
+      - name: Smoke test routes
+        run: python scripts/smoke_test.py
