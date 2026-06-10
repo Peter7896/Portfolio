@@ -1,19 +1,59 @@
 # Portfolio
-This is the source code for the portfolio shown on the fireable.me website. It has been rewritten using Vite + Vue for frontend and ElysiaJS for the backend, both using TypeScript.
-To use the project, you need to clone the repository with submodules and initialize them.
 
-### Backend
-You need an environment file to run the backend, as it depends on Spotify, Discord, Kamaitachi and Last.fm integration.
+This repository contains the Fireable portfolio rewritten as a single Python application.
 
-Run the commands to launch the backend
-```
-cd backend
-bun run ./src/index.ts
+The Python server renders the public pages, serves the existing image assets, and exposes the same live-card endpoints used by the site:
+
+- `/`
+- `/arcade`
+- `/discord`
+- `/spotify`
+- `/tachi/game/<id>`
+- `/tachi/games`
+- `/scrobbler/connect/tachi`
+- `/scrobbler/disconnect?uuid=<uuid>`
+
+When external credentials are not configured, the API routes return JSON errors instead of crashing. The frontend treats those responses as unavailable live data, either hiding optional cards or showing unavailable placeholders for the arcade stats.
+
+## Run locally
+
+```bash
+python -m portfolio --host 127.0.0.1 --port 3000
 ```
 
-### Frontend
-Run the commands to launch the frontend
+Then open:
+
+```text
+http://127.0.0.1:3000/
 ```
-cd frontend
-bun run dev
+
+## Optional environment
+
+The app can run without these values, but live integrations need them:
+
+```text
+DISCORD_TOKEN
+DISCORD_STATUS
+SPOTIFY_CLIENT_ID
+SPOTIFY_CLIENT_SECRET
+SPOTIFY_REFRESH_TOKEN
+TACHI_CLIENT_KEY
+TACHI_API_BASE_URL
+TACHI_CLIENT_ID
+TACHI_REDIRECT_URI
+TACHI_WEB_BASE_URL
+```
+
+## Docker
+
+```bash
+docker build -t fireable-portfolio .
+docker run --rm -p 3000:3000 fireable-portfolio
+```
+
+## Validation
+
+```bash
+python -m compileall portfolio scripts
+python scripts/smoke_test.py
 ```

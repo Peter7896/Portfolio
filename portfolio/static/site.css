@@ -1,0 +1,553 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap");
+
+:root {
+  font-family: "Google Sans Code", monospace;
+  font-optical-sizing: auto;
+  line-height: 1.5;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(90deg, rgba(96, 55, 161, 1) 0%, rgb(196, 33, 123) 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  max-width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    url("/overlay.jpg"),
+    linear-gradient(-90deg, #e20f56 0%, #5e269e 100%);
+  background-blend-mode: multiply;
+  background-repeat: no-repeat;
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+}
+
+main {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.bar {
+  height: 64px;
+  padding: 16px 32px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand,
+.social,
+.links {
+  display: flex;
+  align-items: center;
+}
+
+.brand-icon {
+  width: 32px;
+  border-radius: 100%;
+}
+
+.brand-title {
+  padding-left: 16px;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.social > a {
+  color: white;
+  font-size: 24px;
+  padding-left: 8px;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.links > a {
+  color: white;
+  padding: 0 16px;
+  font-weight: 500;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+}
+
+.links > a:after {
+  content: "/";
+  margin-left: 16px;
+  margin-right: -16px;
+}
+
+.links > a:last-child:after {
+  content: "";
+}
+
+.links span:after {
+  content: " ";
+  display: block;
+  background: white;
+  width: 100%;
+  height: 2px;
+  border-radius: 4px;
+  transform: scaleX(0);
+  transition: transform 0.05s ease-in-out;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.links a:hover span:after,
+.links a.active span:after {
+  transform: scaleX(1);
+}
+
+.intro {
+  padding: 0 32px;
+  max-width: 100vw;
+  z-index: 1;
+  position: relative;
+}
+
+.intro > * {
+  text-align: left;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+.display {
+  background: linear-gradient(180deg, #e21d69, #ff8a2b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+.banner {
+  position: absolute;
+  right: 48px;
+  top: 240px;
+  width: 500px;
+  height: 500px;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.blur {
+  transform: scale(1.05);
+  filter: blur(8px) brightness(0);
+  opacity: 0.25;
+}
+
+.group {
+  margin: 16px 32px 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.group-row {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cards {
+  justify-content: flex-start;
+}
+
+.skill-stack {
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill,
+.info-card,
+.status-card,
+.game-card,
+.connect-box {
+  background: rgba(18, 18, 18, 0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 1px hsl(0deg 0% 0% / 0.2),
+    0 2px 2px hsl(0deg 0% 0% / 0.2),
+    0 4px 4px hsl(0deg 0% 0% / 0.2),
+    0 8px 8px hsl(0deg 0% 0% / 0.2),
+    0 16px 16px hsl(0deg 0% 0% / 0.2);
+  overflow: hidden;
+}
+
+.skill {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+  font-size: small;
+}
+
+.skill p,
+.info-card p,
+.status-card p,
+.game-card p {
+  margin: 0;
+}
+
+.skill-icon {
+  font-size: 16px;
+  margin-right: 8px;
+}
+
+.info-card,
+.status-card {
+  width: fit-content;
+  min-width: 150px;
+  min-height: 78px;
+  margin-left: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.info-card {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.card-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.card-copy {
+  padding-left: 16px;
+  padding-right: 4px;
+}
+
+.name {
+  font-weight: 500;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.small-title,
+.online-status {
+  font-size: small;
+  color: rgb(167, 167, 167);
+}
+
+.timebar {
+  width: 100%;
+  height: 4px;
+  margin-top: 4px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background-color: #1db954;
+}
+
+.projects {
+  align-items: stretch;
+}
+
+.project {
+  min-height: 260px;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 1px hsl(0deg 0% 0% / 0.2),
+    0 2px 2px hsl(0deg 0% 0% / 0.2),
+    0 4px 4px hsl(0deg 0% 0% / 0.2),
+    0 8px 8px hsl(0deg 0% 0% / 0.2),
+    0 16px 16px hsl(0deg 0% 0% / 0.2);
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 24px 16px;
+  max-width: 100%;
+}
+
+.project > * {
+  z-index: 2;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+  max-width: 100%;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  z-index: 1 !important;
+  transform: scale(1.2);
+  filter: brightness(40%) blur(12px);
+  user-select: none;
+}
+
+.description {
+  width: 80%;
+  overflow-wrap: anywhere;
+}
+
+.left {
+  align-items: flex-start;
+}
+
+.right {
+  align-items: flex-end;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.arcade-main {
+  width: 100%;
+  min-height: calc(100vh - 64px - 16px - 72px);
+  overflow-x: hidden;
+}
+
+.arcade-layout {
+  align-items: flex-start;
+}
+
+.lastfm-card {
+  width: calc(35% - 48px);
+  min-width: 320px;
+}
+
+.connect-box {
+  width: auto;
+  max-width: 100%;
+  padding: 12px;
+  margin-left: -8px;
+}
+
+.connect-btn {
+  display: inline-block;
+  max-width: 100%;
+  color: gray;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.connect-btn:hover {
+  color: white;
+}
+
+.game-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  row-gap: 4px;
+  flex: 1;
+}
+
+.game-card {
+  min-width: 260px;
+  min-height: 140px;
+  margin: 8px 0;
+  padding: 16px 16px 16px 24px;
+  display: flex;
+  align-items: center;
+}
+
+.not-found {
+  text-align: center;
+  width: 100%;
+  min-height: calc(100vh - 64px - 16px - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.not-found > * {
+  padding: 0;
+  margin: 0;
+}
+
+.footer > * {
+  text-align: center;
+  padding-bottom: 16px;
+  margin-bottom: 0;
+}
+
+.loader {
+  margin: 4px;
+  width: 46px;
+  height: 46px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  animation:
+    l20-1 0.8s infinite linear alternate,
+    l20-2 1.6s infinite linear;
+}
+
+@keyframes l20-1 {
+  0% {
+    clip-path: polygon(50% 50%, 0 0, 50% 0%, 50% 0%, 50% 0%, 50% 0%, 50% 0%);
+  }
+
+  12.5% {
+    clip-path: polygon(50% 50%, 0 0, 50% 0%, 100% 0%, 100% 0%, 100% 0%, 100% 0%);
+  }
+
+  25% {
+    clip-path: polygon(50% 50%, 0 0, 50% 0%, 100% 0%, 100% 100%, 100% 100%, 100% 100%);
+  }
+
+  50% {
+    clip-path: polygon(50% 50%, 0 0, 50% 0%, 100% 0%, 100% 100%, 50% 100%, 0% 100%);
+  }
+
+  75% {
+    clip-path: polygon(50% 50%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 50% 100%, 0% 100%);
+  }
+
+  100% {
+    clip-path: polygon(50% 50%, 50% 100%, 50% 100%, 50% 100%, 50% 100%, 50% 100%, 0% 100%);
+  }
+}
+
+@keyframes l20-2 {
+  0% {
+    transform: scaleY(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scaleY(-1) rotate(0deg);
+  }
+
+  100% {
+    transform: scaleY(-1) rotate(-135deg);
+  }
+}
+
+@media (max-width: 1100px) {
+  .social {
+    display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .bar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .links {
+    margin-left: -16px;
+  }
+
+  .social {
+    display: none;
+  }
+
+  .intro {
+    padding-left: 24px;
+    padding-right: 24px;
+    max-width: 100vw;
+  }
+
+  .banner {
+    display: none;
+  }
+
+  .group,
+  .group-row,
+  .arcade-layout {
+    flex-direction: column;
+    margin-left: 16px;
+    margin-right: 16px;
+    width: auto;
+    max-width: calc(100vw - 32px);
+  }
+
+  .lastfm-card,
+  .game-card,
+  .status-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lastfm-card {
+    align-self: stretch;
+  }
+
+  .project {
+    width: 100%;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .project-image {
+    transform: scale(1);
+  }
+
+  .description {
+    width: 100%;
+  }
+
+  .project h1 {
+    max-width: 100%;
+    margin-top: 0;
+    font-size: 1.45rem;
+    line-height: 1.18;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .description,
+  .intro p,
+  .footer p {
+    overflow-wrap: anywhere;
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
